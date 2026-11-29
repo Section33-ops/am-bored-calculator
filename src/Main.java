@@ -17,21 +17,29 @@ void main() {
             System.out.println("What do you want to do?");
             System.out.println("add(+) | subtract(-) | multiply(*) | divide(/) | count for me(count) | history(h)");
 
+
             String usrMathOp = scanner.nextLine();
 
-            if (usrMathOp.equalsIgnoreCase("add") || usrMathOp.equals("+")) {
-                addNums(scanner);
-            } else if (usrMathOp.toLowerCase().equals("subtract") || usrMathOp.equals("-")) {
-                subtractNums(scanner);
-            } else if (usrMathOp.toLowerCase().equals("multiply") || usrMathOp.equals("*")) {
-                multiplyNums(scanner);
-            } else if (usrMathOp.toLowerCase().equals("divide") || usrMathOp.equals("/")) {
-               divideNums(scanner);
-            } else if (usrMathOp.toLowerCase().equals("count for me") || usrMathOp.equals("count")) {
-                count(scanner);
-            }else if (usrMathOp.toLowerCase().equals("history") || usrMathOp.equals("h")) {
-                viewHistory();
+            try {
+                if (usrMathOp.equalsIgnoreCase("add") || usrMathOp.equals("+")) {
+                    addNums(scanner);
+                } else if (usrMathOp.toLowerCase().equals("subtract") || usrMathOp.equals("-")) {
+                    subtractNums(scanner);
+                } else if (usrMathOp.toLowerCase().equals("multiply") || usrMathOp.equals("*")) {
+                    multiplyNums(scanner);
+                } else if (usrMathOp.toLowerCase().equals("divide") || usrMathOp.equals("/")) {
+                    divideNums(scanner);
+                } else if (usrMathOp.toLowerCase().equals("count for me") || usrMathOp.equals("count")) {
+                    count(scanner);
+                }else if (usrMathOp.toLowerCase().equals("history") || usrMathOp.equals("h")) {
+                    viewHistory();
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a number.");
+            } catch (ArithmeticException e) {
+                System.out.println(e.getMessage());
             }
+
         } else {
             break;
         }
@@ -73,6 +81,10 @@ void divideNums(Scanner scanner) {
     float dividend = Float.valueOf(scanner.nextLine());
     System.out.println("Enter divisor: ");
     float divisor = Float.valueOf(scanner.nextLine());
+
+    if (divisor == 0) {
+        throw new ArithmeticException("Cannot divide by 0");
+    }
 
     float quotient = dividend / divisor;
 
