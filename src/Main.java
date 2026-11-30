@@ -13,7 +13,7 @@ void main() {
         System.out.println("Do you want to continue? Y/N");
         String continueUsing = scanner.nextLine();
 
-        if (continueUsing.equals("Y") || continueUsing.equals("y")) {
+        if (continueUsing.equalsIgnoreCase("y")) {
             System.out.println("What do you want to do?");
             System.out.println("add(+) | subtract(-) | multiply(*) | divide(/) | count for me(count) | history(h)");
 
@@ -21,25 +21,18 @@ void main() {
             String usrMathOp = scanner.nextLine();
 
             try {
-                if (usrMathOp.equalsIgnoreCase("add") || usrMathOp.equals("+")) {
-                    addNums(scanner);
-                } else if (usrMathOp.equalsIgnoreCase("subtract") || usrMathOp.equals("-")) {
-                    subtractNums(scanner);
-                } else if (usrMathOp.equalsIgnoreCase("multiply") || usrMathOp.equals("*")) {
-                    multiplyNums(scanner);
-                } else if (usrMathOp.equalsIgnoreCase("divide") || usrMathOp.equals("/")) {
-                    divideNums(scanner);
-                } else if (usrMathOp.equalsIgnoreCase("count for me") || usrMathOp.equals("count")) {
-                    count(scanner);
-                }else if (usrMathOp.equalsIgnoreCase("history") || usrMathOp.equals("h")) {
-                    viewHistory();
+                switch (usrMathOp.toLowerCase()) {
+                    case "add", "+" -> addNums(scanner);
+                    case "subtract", "-" -> subtractNums(scanner);
+                    case "multiply", "*" -> multiplyNums(scanner);
+                    case "divide", "/" -> divideNums(scanner);
+                    case "count for me", "count" -> count(scanner);
+                    case "history", "h" -> viewHistory();
+                    default -> System.out.println("Invalid operation, please try again.");
                 }
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a number.");
             } catch (ArithmeticException e) {
                 System.out.println(e.getMessage());
             }
-
         } else {
             break;
         }
