@@ -48,11 +48,19 @@ void main() {
 
 private ArrayList<String> calculations = new ArrayList<>();
 
+float getFloat(Scanner scanner, String prompt){
+    System.out.println(prompt);
+    return Float.valueOf(scanner.nextLine());
+}
+
+int getInt(Scanner scanner, String prompt) {
+    System.out.println(prompt);
+    return Integer.valueOf(scanner.nextLine());
+}
+
 void addNums(Scanner scanner) {
-    System.out.println("Enter first number: ");
-    float firstNum = Float.valueOf(scanner.nextLine());
-    System.out.println("Enter second number: ");
-    float secondNum = Float.valueOf(scanner.nextLine());
+    float firstNum = getFloat(scanner, "Enter first number: ");
+    float secondNum = getFloat(scanner, "Enter second number: ");
 
     float sum = sum(firstNum, secondNum);
 
@@ -65,10 +73,8 @@ float sum(float firstNum, float secondNum) {
 }
 
 void  multiplyNums(Scanner scanner) {
-    System.out.println("Enter first number: ");
-    float firstNum = Float.valueOf(scanner.nextLine());
-    System.out.println("Enter second number: ");
-    float secondNum = Float.valueOf(scanner.nextLine());
+    float firstNum = getFloat(scanner, "Enter first number: ");
+    float secondNum = getFloat(scanner, "Enter second number: ");
 
     float product = firstNum * secondNum;
 
@@ -77,10 +83,8 @@ void  multiplyNums(Scanner scanner) {
 }
 
 void divideNums(Scanner scanner) {
-    System.out.println("Enter dividend: ");
-    float dividend = Float.valueOf(scanner.nextLine());
-    System.out.println("Enter divisor: ");
-    float divisor = Float.valueOf(scanner.nextLine());
+    float dividend = getFloat(scanner, "Enter dividend: ");
+    float divisor = getFloat(scanner, "Enter divisor: ");
 
     if (divisor == 0) {
         throw new ArithmeticException("Cannot divide by 0");
@@ -93,10 +97,8 @@ void divideNums(Scanner scanner) {
 }
 
 void subtractNums(Scanner scanner) {
-    System.out.println("Enter Minuend: ");
-    float minuend = Float.valueOf(scanner.nextLine());
-    System.out.println("Enter Subtrahend: ");
-    float subtrahend = Float.valueOf(scanner.nextLine());
+    float minuend = getFloat(scanner, "Enter Minuend: ");
+    float subtrahend = getFloat(scanner, "Enter Subtrahend: ");
 
     float difference = minuend - subtrahend;
 
@@ -105,8 +107,7 @@ void subtractNums(Scanner scanner) {
 }
 
 void count(Scanner scanner) {
-    System.out.println("Enter number to count to: ");
-    int count = Integer.valueOf(scanner.nextLine());
+    int count = getInt(scanner, "Enter number to count to: ");
     System.out.println("Counting to " + count + ": ");
 
     for (int i = 0; i < count + 1; i++) {
