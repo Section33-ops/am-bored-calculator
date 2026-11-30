@@ -23,15 +23,15 @@ void main() {
             try {
                 if (usrMathOp.equalsIgnoreCase("add") || usrMathOp.equals("+")) {
                     addNums(scanner);
-                } else if (usrMathOp.toLowerCase().equals("subtract") || usrMathOp.equals("-")) {
+                } else if (usrMathOp.equalsIgnoreCase("subtract") || usrMathOp.equals("-")) {
                     subtractNums(scanner);
-                } else if (usrMathOp.toLowerCase().equals("multiply") || usrMathOp.equals("*")) {
+                } else if (usrMathOp.equalsIgnoreCase("multiply") || usrMathOp.equals("*")) {
                     multiplyNums(scanner);
-                } else if (usrMathOp.toLowerCase().equals("divide") || usrMathOp.equals("/")) {
+                } else if (usrMathOp.equalsIgnoreCase("divide") || usrMathOp.equals("/")) {
                     divideNums(scanner);
-                } else if (usrMathOp.toLowerCase().equals("count for me") || usrMathOp.equals("count")) {
+                } else if (usrMathOp.equalsIgnoreCase("count for me") || usrMathOp.equals("count")) {
                     count(scanner);
-                }else if (usrMathOp.toLowerCase().equals("history") || usrMathOp.equals("h")) {
+                }else if (usrMathOp.equalsIgnoreCase("history") || usrMathOp.equals("h")) {
                     viewHistory();
                 }
             } catch (NumberFormatException e) {
@@ -50,12 +50,12 @@ private ArrayList<String> calculations = new ArrayList<>();
 
 float getFloat(Scanner scanner, String prompt){
     System.out.println(prompt);
-    return Float.valueOf(scanner.nextLine());
+    return Float.parseFloat(scanner.nextLine());
 }
 
 int getInt(Scanner scanner, String prompt) {
     System.out.println(prompt);
-    return Integer.valueOf(scanner.nextLine());
+    return Integer.parseInt(scanner.nextLine());
 }
 
 void addNums(Scanner scanner) {
