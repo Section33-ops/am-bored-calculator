@@ -49,13 +49,27 @@ void main() {
 private ArrayList<String> calculations = new ArrayList<>();
 
 float getFloat(Scanner scanner, String prompt){
-    System.out.println(prompt);
-    return Float.parseFloat(scanner.nextLine());
+    while (true) {
+        System.out.println(prompt);
+        try {
+            return Float.parseFloat(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a number.");
+        }
+    }
+
 }
 
 int getInt(Scanner scanner, String prompt) {
-    System.out.println(prompt);
-    return Integer.parseInt(scanner.nextLine());
+    while (true) {
+        System.out.println(prompt);
+        try {
+            return Integer.parseInt(scanner.nextLine());
+        } catch (NumberFormatException e) {
+            System.out.println("Please enter a number.");
+        }
+    }
+
 }
 
 void addNums(Scanner scanner) {
