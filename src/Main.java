@@ -39,7 +39,7 @@ void main() {
     }
 }
 
-private ArrayList<String> calculations = new ArrayList<>();
+Calculator calc = new Calculator();
 
 float getFloat(Scanner scanner, String prompt){
     while (true) {
@@ -69,66 +69,53 @@ void addNums(Scanner scanner) {
     float firstNum = getFloat(scanner, "Enter first number: ");
     float secondNum = getFloat(scanner, "Enter second number: ");
 
-    float sum = sum(firstNum, secondNum);
+    float sum = calc.add(firstNum, secondNum);
 
     System.out.println(firstNum + " + " + secondNum + " = " + sum);
-    saveHistory(firstNum + " + " + secondNum + " = " + sum);
-}
-
-float sum(float firstNum, float secondNum) {
-    return firstNum + secondNum;
 }
 
 void  multiplyNums(Scanner scanner) {
     float firstNum = getFloat(scanner, "Enter first number: ");
     float secondNum = getFloat(scanner, "Enter second number: ");
 
-    float product = firstNum * secondNum;
+    float product = calc.multiply(firstNum, secondNum);
 
     System.out.println(firstNum + " x " + secondNum + " = " + product);
-    saveHistory(firstNum + " x " + secondNum + " = " + product);
 }
 
 void divideNums(Scanner scanner) {
     float dividend = getFloat(scanner, "Enter dividend: ");
     float divisor = getFloat(scanner, "Enter divisor: ");
 
-    if (divisor == 0) {
-        throw new ArithmeticException("Cannot divide by 0");
-    }
-
-    float quotient = dividend / divisor;
+    float quotient = calc.divide(dividend, divisor);
 
     System.out.println(dividend + " / " + divisor + " = " + quotient);
-    saveHistory(dividend + " / " + divisor + " = " + quotient);
 }
 
 void subtractNums(Scanner scanner) {
     float minuend = getFloat(scanner, "Enter Minuend: ");
     float subtrahend = getFloat(scanner, "Enter Subtrahend: ");
 
-    float difference = minuend - subtrahend;
+    float difference = calc.subtract(minuend, subtrahend);
 
     System.out.println(minuend + " - " + subtrahend + " = " + difference);
-    saveHistory(minuend + " - " + subtrahend + " = " + difference);
 }
 
 void count(Scanner scanner) {
     int count = getInt(scanner, "Enter number to count to: ");
-    System.out.println("Counting to " + count + ": ");
-
-    for (int i = 0; i < count + 1; i++) {
-        System.out.println(i);
+    System.out.println("Counting to " + count);
+    ArrayList<Integer> numbers = calc.count(count);
+    for (int num:numbers) {
+        System.out.println("Count: " + num);
     }
-    saveHistory("Count: " + count);
-}
-
-void saveHistory(String calculation) {
-    calculations.add(calculation);
 }
 
 void viewHistory() {
     System.out.println("History:");
+    ArrayList<String> calculations = calc.getHistory();
+    if (calculations.isEmpty()){
+        System.out.println("No calculations yet.");
+    }
     for (String calc:calculations) {
         System.out.println(calc);
     }
